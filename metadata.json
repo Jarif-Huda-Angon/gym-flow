@@ -1,0 +1,6 @@
+{
+  "name": "IronLedger Gym CRM",
+  "description": "All-in-one gym management CRM for owners, trainers, and members with workout tracking, class bookings, attendance, subscriptions, diet planning, reviews, and AI meal-photo macro logging.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

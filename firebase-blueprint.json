@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public role and identity metadata for a gym CRM user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner", "trainer", "member"] },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user email and phone.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "MemberRecord": {
+      "title": "MemberRecord",
+      "description": "Gym member subscription, trainer assignment, and macro targets.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "planName": { "type": "string", "enum": ["Essential", "Performance", "Elite Coaching"] },
+        "monthlyRate": { "type": "number" },
+        "subscriptionStatus": { "type": "string", "enum": ["active", "expiring", "paused", "expired"] },
+        "subscriptionEndDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "assignedTrainerId": { "type": "string", "maxLength": 128 },
+        "assignedTrainerName": { "type": "string", "maxLength": 80 },
+        "goal": { "type": "string", "maxLength": 160 },
+        "targetCalories": { "type": "number" },
+        "targetProtein": { "type": "number" },
+        "targetCarbs": { "type": "number" },
+        "targetFat": { "type": "number" },
+        "attendanceCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "uid", "fullName", "email", "planName", "monthlyRate",
+        "subscriptionStatus", "subscriptionEndDate", "assignedTrainerId",
+        "assignedTrainerName", "targetCalories", "targetProtein",
+        "targetCarbs", "targetFat", "attendanceCount", "createdAt", "updatedAt"
+      ]
+    },
+    "GymClass": {
+      "title": "GymClass",
+      "description": "Scheduled group class with capacity and trainer ownership.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Strength", "Conditioning", "Mobility", "HIIT", "Olympic Lifting"] },
+        "trainerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trainerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "scheduleDay": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "startTime": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "durationMin": { "type": "number" },
+        "capacity": { "type": "number" },
+        "bookedCount": { "type": "number" },
+        "studioRoom": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "title", "category", "trainerId", "trainerName",
+        "scheduleDay", "startTime", "durationMin", "capacity",
+        "bookedCount", "studioRoom", "createdAt", "updatedAt"
+      ]
+    },
+    "ClassBooking": {
+      "title": "ClassBooking",
+      "description": "Member reservation for a scheduled gym class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "trainerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["confirmed", "attended", "cancelled"] },
+        "sessionDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "classId", "classTitle", "memberUid", "memberName",
+        "trainerId", "status", "sessionDate", "createdAt", "updatedAt"
+      ]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "Member gym check-in event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "checkInDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "checkInTime": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "method": { "type": "string", "enum": ["Front Desk", "QR Pass", "Class Check-In"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberUid", "memberName", "checkInDate", "checkInTime", "method", "createdAt"]
+    },
+    "WorkoutEntry": {
+      "title": "WorkoutEntry",
+      "description": "Assigned or member-logged workout session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "splitDay": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "exercises": { "type": "array" },
+        "status": { "type": "string", "enum": ["assigned", "in_progress", "completed"] },
+        "scheduledDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberUid", "title", "splitDay", "exercises", "status", "scheduledDate", "createdAt", "updatedAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Member meal entry with macro breakdown from photo scan or diet plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "mealType": { "type": "string", "enum": ["Breakfast", "Lunch", "Dinner", "Snack", "Meal Plan"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "logDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "items": { "type": "array" },
+        "source": { "type": "string", "enum": ["photo_scan", "manual", "diet_plan"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "memberUid", "mealType", "title", "logDate",
+        "calories", "proteinG", "carbsG", "fatG", "items",
+        "source", "createdAt", "updatedAt"
+      ]
+    },
+    "GymReview": {
+      "title": "GymReview",
+      "description": "Member review and rating for gym, trainer, or class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["Gym", "Trainer", "Class"] },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "targetType", "targetName", "rating", "comment", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User public profile and role metadata"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "UserPrivateInfo" },
+      "description": "Private PII info isolated per user"
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "MemberRecord" },
+      "description": "Member subscriptions, trainer assignments, and macro goals"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "GymClass" },
+      "description": "Scheduled gym classes"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "ClassBooking" },
+      "description": "Member class reservations"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "AttendanceLog" },
+      "description": "Member check-in records"
+    },
+    "/workouts/{workoutId}": {
+      "schema": { "$ref": "WorkoutEntry" },
+      "description": "Assigned and logged workouts"
+    },
+    "/mealLogs/{mealLogId}": {
+      "schema": { "$ref": "MealLog" },
+      "description": "Daily nutrition and photo-scanned meal macro logs"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "GymReview" },
+      "description": "Member ratings and reviews"
+    }
+  }
+}
